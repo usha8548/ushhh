@@ -4,7 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "anil-demo-app"
-        PYTHON = "C:\\Users\\tejas\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
+        PYTHON = "C:/Program Files/Python314/python.exe"
     }
 
     stages {
@@ -16,7 +16,8 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"C:\\Users\\tejas\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" -m py_compile app.py'
+                bat '"%PYTHON%" --version'
+                bat '"%PYTHON%" -m py_compile app.py'
             }
         }
 
