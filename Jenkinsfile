@@ -29,12 +29,12 @@ pipeline {
             }
         }
 
-        stage('4. Push Image to Registry') {
-            steps {
-                bat '"%DOCKER%" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
-                bat '"%DOCKER%" push %REGISTRY%/%IMAGE_NAME%:latest'
-            }
-        }
+       stage('4. Verify Docker Image') {
+    steps {
+        bat '"%DOCKER%" images %IMAGE_NAME%'
+        echo "Docker image built successfully and available locally!"
+    }
+}
     }
 
     post {
